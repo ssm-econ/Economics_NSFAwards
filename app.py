@@ -23,7 +23,7 @@ st.title("NSF Awards Dashboard")
 st.sidebar.header("Filters")
 
 states = load_df('SELECT DISTINCT "State" AS State FROM Awards WHERE "State" IS NOT NULL ORDER BY State;')["State"].tolist()
-state_sel = st.sidebar.multiselect("State", states, default=states[:5] if states else [])
+state_sel = st.sidebar.multiselect("State", states, default=[])
 
 date_minmax = load_df('SELECT MIN("StartDate") AS min_d, MAX("StartDate") AS max_d FROM Awards;')
 min_d = date_minmax.loc[0, "min_d"]
